@@ -12,7 +12,62 @@
         </tr>
         {% endfor %}
     </table> -->
+  
+    <form action="{{ url_for('employee.employee_list') }}" method="GET" class="row g-3 my-3">
 
+      <div class="col-md-3">
+          <input
+              type="text"
+              class="form-control"
+              name="search"
+              placeholder="Search"
+              value="{{ search }}"
+          >
+      </div>
+  
+      <div class="col-md-2">
+          <select class="form-select" name="department">
+              <option value="">All Departments</option>
+              <option value="IT" {% if department=="IT" %}selected{% endif %}>IT</option>
+              <option value="HR" {% if department=="HR" %}selected{% endif %}>HR</option>
+              <option value="Finance" {% if department=="Finance" %}selected{% endif %}>Finance</option>
+              <option value="Marketing" {% if department=="Marketing" %}selected{% endif %}>Marketing</option>
+              <option value="Sales" {% if department=="Sales" %}selected{% endif %}>Sales</option>
+              <option value="Operations" {% if department=="Operations" %}selected{% endif %}>Operations</option>
+          </select>
+      </div>
+  
+      <div class="col-md-2">
+          <input
+              type="number"
+              class="form-control"
+              name="min_salary"
+              placeholder="Min Salary"
+              value="{{ min_salary }}"
+          >
+      </div>
+  
+      <div class="col-md-2">
+          <input
+              type="number"
+              class="form-control"
+              name="max_salary"
+              placeholder="Max Salary"
+              value="{{ max_salary }}"
+          >
+      </div>
+  
+      <div class="col-md-1">
+          <button class="btn btn-primary w-100">Apply</button>
+      </div>
+  
+      <div class="col-md-2">
+          <a href="{{ url_for('employee.employee_list') }}" class="btn btn-secondary w-100">
+              Reset
+          </a>
+      </div>
+  
+  </form>
 <a href="/employee/add" class="btn btn-primary mx-3 my-3">Add Employee</a>
 
 <table class="table table-hover mx-auto table-bordered">

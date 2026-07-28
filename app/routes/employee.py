@@ -1,5 +1,5 @@
 from flask import Blueprint, request, redirect, url_for, render_template
-
+from sqlalchemy import or_
 from app.models.employee import Employee
 
 employee_bp = Blueprint("employee", __name__)
@@ -54,10 +54,40 @@ def register_employee():
 @employee_bp.route("/employee/list")
 def employee_list():
 
-    employees = Employee.query.all()
+    search = request.args.get("search", "")
+    department = request.args.get("department", "")
+    min_salary = request.args.get("min_salary", "")
+    max_salary = request.args.get("max_salary", "")
 
-    return render_template("employee.html", employees = employees)
+    query = Employee.query
 
+    if search:
+        query = query.filter(
+            or_(
+                Employee.name.ilike(f"%{search}%"),
+                Employee.email.ilike(f"%{search}%"),
+                Employee.department.ilike(f"%{search}%")
+            )
+        )
+    if department:
+        query = query.filter(Employee.department == department)
+
+    if min_salary:
+        query = query.filter(Employee.salary >= float(min_salary))
+
+    if max_salary:
+        query = query.filter(Employee.salary <= float(max_salary))
+
+    employees = query.all()
+    return render_template(
+        "employee.html",
+        employees=employees,
+        search=search,
+        department=department,
+        min_salary=min_salary,
+        max_salary=max_salary
+)
+    
 
 from app.models import db
 
