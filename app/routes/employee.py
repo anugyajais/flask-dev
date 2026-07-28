@@ -60,6 +60,7 @@ def employee_list():
     max_salary = request.args.get("max_salary", "")
     sort = request.args.get("sort", "")
     order = request.args.get("order", "asc")
+    page = request.args.get("page", 1, type=int)
 
     query = Employee.query
 
@@ -105,7 +106,13 @@ def employee_list():
         else:
             query = query.order_by(Employee.salary.desc())
 
-    employees = query.all()
+    pagination = query.paginate(
+        page=page,
+        per_page=5,
+        error_out=False
+    )
+
+    employees = pagination.items
 
     return render_template(
         "employee.html",
@@ -115,7 +122,9 @@ def employee_list():
         min_salary=min_salary,
         max_salary=max_salary,
         sort = sort,
-        order = order
+        order = order,
+        pagination=pagination,
+        page=page,
 )
     
 
