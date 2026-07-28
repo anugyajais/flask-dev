@@ -15,7 +15,7 @@
   
     <form action="{{ url_for('employee.employee_list') }}" method="GET" class="row g-3 my-3">
 
-      <div class="col-md-3">
+      <div class="col-md-2">
           <input
               type="text"
               class="form-control"
@@ -56,6 +56,21 @@
               value="{{ max_salary }}"
           >
       </div>
+      <div class="col-md-2">
+        <select class="form-select" name="sort">
+            <option value="">Sort By</option>
+            <option value="name" {% if sort=="name" %}selected{% endif %}>Name</option>
+            <option value="email" {% if sort=="email" %}selected{% endif %}>Email</option>
+            <option value="department" {% if sort=="department" %}selected{% endif %}>Department</option>
+            <option value="salary" {% if sort=="salary" %}selected{% endif %}>Salary</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+      <select class="form-select" name="order">
+          <option value="asc" {% if order=="asc" %}selected{% endif %}>Ascending</option>
+          <option value="desc" {% if order=="desc" %}selected{% endif %}>Descending</option>
+      </select>
+  </div>
   
       <div class="col-md-1">
           <button class="btn btn-primary w-100">Apply</button>

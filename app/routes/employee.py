@@ -58,6 +58,8 @@ def employee_list():
     department = request.args.get("department", "")
     min_salary = request.args.get("min_salary", "")
     max_salary = request.args.get("max_salary", "")
+    sort = request.args.get("sort", "")
+    order = request.args.get("order", "asc")
 
     query = Employee.query
 
@@ -78,14 +80,42 @@ def employee_list():
     if max_salary:
         query = query.filter(Employee.salary <= float(max_salary))
 
+
+    if sort == "name":
+        if order == "asc":
+            query = query.order_by(Employee.name.asc())
+        else:
+            query = query.order_by(Employee.name.desc())
+
+    elif sort == "email":
+        if order == "asc":
+            query = query.order_by(Employee.email.asc())
+        else:
+            query = query.order_by(Employee.email.desc())
+
+    elif sort == "department":
+        if order == "asc":
+            query = query.order_by(Employee.department.asc())
+        else:
+            query = query.order_by(Employee.department.desc())
+
+    elif sort == "salary":
+        if order == "asc":
+            query = query.order_by(Employee.salary.asc())
+        else:
+            query = query.order_by(Employee.salary.desc())
+
     employees = query.all()
+
     return render_template(
         "employee.html",
         employees=employees,
         search=search,
         department=department,
         min_salary=min_salary,
-        max_salary=max_salary
+        max_salary=max_salary,
+        sort = sort,
+        order = order
 )
     
 
